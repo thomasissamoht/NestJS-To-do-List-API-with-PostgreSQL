@@ -1,9 +1,10 @@
-import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Todo } from './todo.entity';
 import { CreateTodoDto } from './dto/create-todo.dto';
 import { UpdateTodoDto } from './dto/update-todo.dto';
+import { User } from '../users/user.entity';
 
 @Injectable()
 export class TodosService {
@@ -12,20 +13,20 @@ export class TodosService {
     private todosRepository: Repository<Todo>,
   ) {}
 
-  create(todo: Partial<Todo>): Promise<Todo> {
-    const newTodo = this.todosRepository.create(todo);
-    return this.todosRepository.save(newTodo);
+  async create(createTodoDto: CreateTodoDto, userId: number): Promise<Todo> {
+    const todo = this.todosRepository.create({ ...createTodoDto, user: { id: userId } as User });
+    return this.todosRepository.save(todo);
   }
 
   findAll(): Promise<Todo[]> {
     return this.todosRepository.find();
   }
 
-  findOne(id: number): Promise<Todo> {
+  findOne(id: number): Promise<Todo | null> {
     return this.todosRepository.findOneBy({ id });
   }
 
-  async update(id: number, updateData: UpdateTodoDto): Promise<Todo> {
+  async update(id: number, updateData: UpdateTodoDto): Promise<Todo | null> {
     await this.todosRepository.update(id, updateData);
     return this.findOne(id);
   }

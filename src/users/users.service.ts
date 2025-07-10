@@ -10,11 +10,11 @@ export class UsersService {
     private usersRepository: Repository<User>,
   ) {}
 
-  findByUsername(username: string): Promise<User | undefined> {
+  findByUsername(username: string): Promise<User | null> {
     return this.usersRepository.findOne({ where: { username } });
   }
 
-  findById(id: number): Promise<User | undefined> {
+  findById(id: number): Promise<User | null> {
     return this.usersRepository.findOne({ where: { id } });
   }
 

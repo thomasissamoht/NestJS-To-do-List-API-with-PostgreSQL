@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Param, Delete, Patch, UseGuards, Request } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param, Delete, Patch, UseGuards, Request, HttpCode } from '@nestjs/common';
 import { TodosService } from './todos.service';
 import { Todo } from './todo.entity';
 import { CreateTodoDto } from './dto/create-todo.dto';
@@ -12,7 +12,7 @@ export class TodosController {
 
   @Post()
   create(@Body() createTodoDto: CreateTodoDto, @Request() req) {
-    return this.todosService.create({ ...createTodoDto, user: { id: req.user.userId } });
+    return this.todosService.create(createTodoDto, req.user.userId);
   }
 
   @Get()
@@ -31,7 +31,9 @@ export class TodosController {
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string, @Request() req) {
-    return this.todosService.removeByUser(Number(id), req.user.userId);
+  @HttpCode(200)
+  async remove(@Param('id') id: string, @Request() req) {
+    await this.todosService.removeByUser(Number(id), req.user.userId);
+    return { message: 'Todo deleted successfully.' };
   }
 }
