@@ -11,10 +11,19 @@ import { AuthModule } from './auth/auth.module';
 @Module({
   imports: [
     TypeOrmModule.forRoot({
-      type: 'sqlite',
-      database: 'db.sqlite',
+      type: 'postgres',
+      host: 'kevin-t-lau-poc-db.cluster-clfdo8q9p5uc.ap-east-1.rds.amazonaws.com',
+      port: 5432,
+      username: 'thomas',
+      password: '98DbQ5Q8990xvY93CJUuVcaT',
+      database: 'poc_thomas',
       entities: [User, Todo],
-      synchronize: true,
+      synchronize: true, // Re-enabled once permissions are granted
+      ssl: {
+        rejectUnauthorized: false
+      },
+      retryAttempts: 10,
+      retryDelay: 3000,
     }),
     TodosModule,
     UsersModule,
