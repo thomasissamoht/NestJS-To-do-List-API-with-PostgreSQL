@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -10,13 +11,16 @@ import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
     TypeOrmModule.forRoot({
       type: 'postgres',
-      host: 'kevin-t-lau-poc-db.cluster-clfdo8q9p5uc.ap-east-1.rds.amazonaws.com',
-      port: 5432,
-      username: 'thomas',
-      password: '98DbQ5Q8990xvY93CJUuVcaT',
-      database: 'poc_thomas',
+      host: process.env.DB_HOST,
+      port: parseInt(process.env.DB_PORT || '5432'),
+      username: process.env.DB_USERNAME,
+      password: process.env.DB_PASSWORD,
+      database: process.env.DB_DATABASE,
       entities: [User, Todo],
       synchronize: true, // Re-enabled once permissions are granted
       ssl: {
