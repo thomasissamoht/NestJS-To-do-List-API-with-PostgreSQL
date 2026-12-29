@@ -12,7 +12,7 @@ A REST API for user accounts and personal to-do lists, built with NestJS, TypeSc
 
 ## Why I built it
 
-The project demonstrates a modular API structure for authentication, users, and to-do operations, with ownership checks around user data.
+The project demonstrates a modular API structure for authentication, users, and to-do operations, with JWT-guarded routes and a relational database.
 
 ## Tech stack
 
@@ -23,13 +23,13 @@ The project demonstrates a modular API structure for authentication, users, and 
 
 ## Run locally
 
-You’ll need Node.js and a running PostgreSQL instance. Create a database (for example, `todo_api`), then from the repository root:
+You'll need Node.js and a running PostgreSQL instance. Create a database (for example, `todo_api`), then from the repository root:
 
 ```bash
 npm install
 ```
 
-Create a `.env` file in the repository root with connection settings for your PostgreSQL instance:
+Create a `.env` file in the repository root (copy `.env.example`) with connection settings for your PostgreSQL instance and a JWT secret:
 
 ```dotenv
 DB_HOST=localhost
@@ -38,7 +38,11 @@ DB_USERNAME=postgres
 DB_PASSWORD=your-local-password
 DB_DATABASE=todo_api
 PORT=3000
+# Required in production: use a long random value. Never commit a real secret.
+JWT_SECRET=replace-with-a-long-random-secret
 ```
+
+If `JWT_SECRET` is not set, the app falls back to a development-only secret so it can run locally — always set a real `JWT_SECRET` outside local development.
 
 Start the API:
 
@@ -71,4 +75,4 @@ npm run test:e2e
 
 ## Development note
 
-The current code uses TypeORM schema synchronization and a JWT signing key configured in source. Before using this beyond local development, replace the hardcoded signing key with environment-based configuration and use database migrations instead of automatic schema synchronization.
+The current code uses TypeORM schema synchronization. The JWT signing key is read from the `JWT_SECRET` environment variable (with a development-only fallback). Before using this beyond local development, set a strong `JWT_SECRET` and use database migrations instead of automatic schema synchronization.
