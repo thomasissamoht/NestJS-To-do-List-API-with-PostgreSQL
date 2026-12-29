@@ -11,7 +11,8 @@ import { AuthController } from './auth.controller';
     UsersModule,
     PassportModule,
     JwtModule.register({
-      secret: 'secretKey', // In production, use env variable
+      // Set JWT_SECRET in .env (see .env.example). The fallback is for local development only.
+      secret: process.env.JWT_SECRET || 'dev-only-secret-change-me',
       signOptions: { expiresIn: '1d' },
     }),
   ],
@@ -19,4 +20,4 @@ import { AuthController } from './auth.controller';
   controllers: [AuthController],
   exports: [AuthService],
 })
-export class AuthModule {} 
+export class AuthModule {}
