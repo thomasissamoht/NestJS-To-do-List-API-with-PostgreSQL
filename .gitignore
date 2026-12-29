@@ -54,3 +54,8 @@ pids
 
 # Diagnostic reports (https://nodejs.org/api/report.html)
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Local database and test-run artifacts
+db.sqlite
+*.sqlite
+*.postman_test_run.json
